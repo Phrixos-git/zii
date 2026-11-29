@@ -20,7 +20,7 @@ models:
       thinking_budget_tokens: 2048
   gpt-oss-20b:
     model: gpt-oss-20b
-    endpoint: http://127.0.0.1:28080
+    endpoint: http://192.168.0.147:28080
     capabilities:
       tools: true
       reasoning: true
@@ -39,7 +39,7 @@ models:
     # Ministral 3 14B Instruct. Match model to the server's /v1/models ID
     # (or start the server with the ministral-14b alias).
     model: ministral-14b
-    endpoint: http://127.0.0.1:28081
+    endpoint: http://192.168.0.147:28081
     capabilities:
       tools: true
       reasoning: false

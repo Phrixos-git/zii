@@ -26,7 +26,7 @@ Discordと評価CLIは`orchestrator.BuildSystemPrompt`を共用します。検�
 - DiscordアプリケーションとBot Tokenを用意します。Gateway Intentは`Guilds`、`Guild Messages`、`Direct Messages`を使用します。Ziiは特権のMessage Content Intentを要求しません。
 - Botにはチャンネルの表示、メッセージ送信、スレッド内の送信、メッセージ履歴の閲覧権限を付与します。
 - 選択したモデルを読み込んだOpenAI互換LLMサーバーが必要です。`POST /v1/chat/completions`と`POST /v1/chat/completions/input_tokens`に対応している必要があります。後者で使用中モデルとChat Templateに基づく履歴・Tool ResultのToken数を計算します。Botは概算への自動切替を行いません。接続先はモデルプロファイルで指定します。Tool Callingは、そのプロファイルの`tools`が有効な場合に使用します。
-- Streamable HTTPで接続でき、`search_local`、`search_web`、`fetch_page`を提供するSearch MCPが必要です。既定の接続先は`http://127.0.0.1:8081/mcp`です。
+- Streamable HTTPで接続でき、`search_local`、`search_web`、`fetch_page`を提供するSearch MCPが必要です。既定の接続先は`http://192.168.0.147:8081/mcp`です。
 - SQLite DBの保存先に、書き込み可能なディレクトリを用意します。DBパスは絶対パスで指定し、親ディレクトリをあらかじめ作成してください。
 
 Ziiは起動時にSearch MCPへ接続し、Tool定義を取得します。接続できない場合や必須Toolを読み込めない場合は終了します。LLM Clientの設定も起動時に検証しますが、LLMサーバーへの通信は質問の処理時に行います。Discordで動作確認する前に、接続先とモデルの準備を確認してください。
@@ -117,7 +117,7 @@ Capabilityは機能やRequest項目の使用可否を制御し、値そのもの
 | `LLM_REASONING_EFFORT` | 空文字 | 推論強度の任意指定。対応するCapabilityが有効な場合だけ送信。 |
 | `LLM_THINKING_BUDGET_TOKENS` | `0` | 推論用Token予算の任意指定。対応するCapabilityが有効な場合だけ送信。 |
 | `LLM_MAX_CONCURRENCY` | `2` | LLMリクエストの最大同時実行数。 |
-| `SEARCH_MCP_URL` | `http://127.0.0.1:8081/mcp` | Search MCPのStreamable HTTP接続先。 |
+| `SEARCH_MCP_URL` | `http://192.168.0.147:8081/mcp` | Search MCPのStreamable HTTP接続先。 |
 | `SEARCH_MCP_TIMEOUT` | `30s` | Search MCPリクエストのTimeout。 |
 | `MCP_MAX_CONCURRENCY` | `4` | Search MCP呼び出しの最大同時実行数。 |
 | `CONVERSATION_TTL` | `168h` | 最終受付から、この期間が経過すると新しいConversationを開始。保存済みデータは削除しない。 |

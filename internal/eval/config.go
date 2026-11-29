@@ -17,6 +17,7 @@ import (
 	"time"
 
 	"github.com/Phrixos-git/zii/internal/llm"
+	"github.com/Phrixos-git/zii/internal/searchmcp"
 	"gopkg.in/yaml.v3"
 )
 
@@ -45,7 +46,7 @@ type Profile struct {
 }
 
 func DefaultProfile() Profile {
-	return Profile{Version: 1, Timeout: "300s", MaxTokens: 4096, ToolMode: "fixture", MCPURL: "http://127.0.0.1:8081/mcp", MCPTimeout: "30s", TokenCounter: "server", MaxToolCalls: 3, SearchLocalMaxCalls: 2, SearchWebMaxCalls: 1, FetchPageMaxCalls: 2}
+	return Profile{Version: 1, Timeout: "300s", MaxTokens: 4096, ToolMode: "fixture", MCPURL: searchmcp.DefaultURL, MCPTimeout: "30s", TokenCounter: "server", MaxToolCalls: 3, SearchLocalMaxCalls: 2, SearchWebMaxCalls: 1, FetchPageMaxCalls: 2}
 }
 
 func LoadProfile(path string) (Profile, error) {

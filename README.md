@@ -24,7 +24,7 @@ Identity/release evaluation cases are in [`eval/testcases/identity.yaml`](eval/t
 - A Discord application and bot token. Enable the `Guilds`, `Guild Messages`, and `Direct Messages` Gateway intents. Zii does not request the privileged Message Content intent.
 - Invite the bot with permission to view channels, send messages, send messages in threads, and read message history.
 - An OpenAI-compatible LLM server with the selected model loaded, `POST /v1/chat/completions`, and `POST /v1/chat/completions/input_tokens`. Zii uses the latter to count history and tool-result tokens with the active model/template and does not fall back to estimates in the bot. The endpoint is configured by the selected Model Profile. Tool calling is used only when that profile enables the `tools` capability.
-- Search MCP serving Streamable HTTP and providing the tools Zii uses (`search_local`, `search_web`, and `fetch_page`). The default endpoint is `http://127.0.0.1:8081/mcp`.
+- Search MCP serving Streamable HTTP and providing the tools Zii uses (`search_local`, `search_web`, and `fetch_page`). The default endpoint is `http://192.168.0.147:8081/mcp`.
 - A writable directory for the SQLite database. The database path must be absolute, and its parent directory must already exist.
 
 Zii connects to Search MCP and loads its tool definitions during startup. It exits if Search MCP is unavailable or the required tools cannot be loaded. The LLM client configuration is checked at startup; the LLM endpoint is contacted when a request is handled, so make sure the endpoint and model are ready before testing a Discord message.
@@ -111,7 +111,7 @@ All settings can be left at the defaults shown in `.env.example`, except the thr
 | `LLM_REASONING_EFFORT` | empty | Optional reasoning effort value, sent only when enabled by the model profile. |
 | `LLM_THINKING_BUDGET_TOKENS` | `0` | Optional positive token budget, sent only when enabled by the model profile. |
 | `LLM_MAX_CONCURRENCY` | `2` | Maximum concurrent LLM requests. |
-| `SEARCH_MCP_URL` | `http://127.0.0.1:8081/mcp` | Search MCP Streamable HTTP endpoint. |
+| `SEARCH_MCP_URL` | `http://192.168.0.147:8081/mcp` | Search MCP Streamable HTTP endpoint. |
 | `SEARCH_MCP_TIMEOUT` | `30s` | Search MCP request timeout. |
 | `MCP_MAX_CONCURRENCY` | `4` | Maximum concurrent Search MCP calls. |
 | `CONVERSATION_TTL` | `168h` | Inactivity period before starting a new conversation. Expiry does not delete stored data. |

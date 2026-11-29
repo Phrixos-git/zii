@@ -85,12 +85,20 @@ func TestRepositoryProfileFilesAreValidAndSelectDifferentModels(t *testing.T) {
 	if !ok || qwen.Model != "qwen" || qwen.Endpoint != "http://192.168.0.147:8080" {
 		t.Fatalf("runtime Qwen profile = %+v, found=%t", qwen, ok)
 	}
+	for id, want := range map[string]string{
+		"gpt-oss-20b":                   "http://192.168.0.147:28080",
+		"ministral-3-14b-instruct-2512": "http://192.168.0.147:28081",
+	} {
+		if got := profiles[id].Endpoint; got != want {
+			t.Errorf("%s endpoint = %q, want %q", id, got, want)
+		}
+	}
 	gptProfiles, err := LoadModelProfiles(filepath.Join("..", "..", "config", "gpt-oss-20b.profile.example.yaml"))
 	if err != nil {
 		t.Fatalf("load gpt-oss profile example: %v", err)
 	}
-	if gptProfiles["gpt-oss-20b"].Model != "gpt-oss-20b" {
-		t.Fatalf("gpt-oss profile example = %+v", gptProfiles["gpt-oss-20b"])
+	if gpt := gptProfiles["gpt-oss-20b"]; gpt.Model != "gpt-oss-20b" || gpt.Endpoint != profiles["gpt-oss-20b"].Endpoint {
+		t.Fatalf("gpt-oss profile example = %+v", gpt)
 	}
 }
 

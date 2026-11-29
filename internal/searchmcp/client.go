@@ -15,7 +15,8 @@ import (
 )
 
 const (
-	defaultURL     = "http://127.0.0.1:8081/mcp"
+	// DefaultURL is the Search MCP endpoint used when no URL is configured.
+	DefaultURL     = "http://192.168.0.147:8081/mcp"
 	defaultTimeout = 30 * time.Second
 )
 
@@ -57,7 +58,7 @@ func NewClient(ctx context.Context, cfg Config) (*Client, error) {
 	}
 	endpoint := strings.TrimSpace(cfg.URL)
 	if endpoint == "" {
-		endpoint = defaultURL
+		endpoint = DefaultURL
 	}
 	parsed, err := url.Parse(endpoint)
 	if err != nil || (parsed.Scheme != "http" && parsed.Scheme != "https") || parsed.Hostname() == "" || parsed.User != nil || parsed.RawQuery != "" || parsed.Fragment != "" {

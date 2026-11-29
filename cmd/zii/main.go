@@ -225,7 +225,7 @@ func run() error {
 }
 
 func blockedOutputValues(dbPath, llmEndpoint string) []string {
-	values := []string{dbPath, llmEndpoint, "http://127.0.0.1:8081/mcp"}
+	values := []string{dbPath, llmEndpoint, searchmcp.DefaultURL}
 	for _, key := range []string{"LLM_BASE_URL", "SEARCH_MCP_URL"} {
 		if value := strings.TrimSpace(os.Getenv(key)); value != "" {
 			values = append(values, value)

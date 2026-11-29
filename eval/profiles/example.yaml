@@ -5,7 +5,7 @@ name: local-baseline
 model_profile_config: ../../config/model_profiles.yaml
 model_profile_id: qwen
 # For a standalone diagnostic profile, omit both reference fields and set:
-# base_url: http://127.0.0.1:8080
+# base_url: http://192.168.0.147:8080
 # model: qwen
 timeout: 300s
 max_tokens: 4096
@@ -19,7 +19,7 @@ parameters:
 # Unsupported production retry parameters can explicitly be omitted:
 # omit_parameters: [thinking_budget_tokens]
 tool_mode: fixture
-mcp_url: http://127.0.0.1:8081/mcp
+mcp_url: http://192.168.0.147:8081/mcp
 mcp_timeout: 30s
 # server uses Zii's /v1/chat/completions/input_tokens endpoint.
 # estimate is an explicit, conservative character-count budget approximation

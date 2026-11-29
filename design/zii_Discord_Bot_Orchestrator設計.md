@@ -562,7 +562,7 @@ null / unknown
     - Endpoint：
 
 ```
-http://127.0.0.1:8081/mcp
+http://192.168.0.147:8081/mcp
 ```
 
 - URLは`SEARCH_MCP_URL`で変更可能にする。
@@ -1111,7 +1111,7 @@ LLM_TIMEOUT=180s
 LLM_MAX_TOKENS=4096
 LLM_MAX_CONCURRENCY=2
 
-SEARCH_MCP_URL=http://127.0.0.1:8081/mcp
+SEARCH_MCP_URL=http://192.168.0.147:8081/mcp
 SEARCH_MCP_TIMEOUT=30s
 MCP_MAX_CONCURRENCY=4
 
