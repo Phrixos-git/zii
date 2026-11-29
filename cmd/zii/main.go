@@ -183,7 +183,7 @@ func run() error {
 		_ = db.Close()
 		return err
 	}
-	adapter, err := discordbot.New(service, queue, gateway.Sender(), discordbot.Config{ReplyMaxChars: replyMax, SendMaxRetries: sendRetries, BlockedOutputValues: blockedOutputValues(dbPath)})
+	adapter, err := discordbot.New(service, queue, gateway.Sender(), discordbot.Config{ReplyMaxChars: replyMax, SendMaxRetries: sendRetries, BlockedOutputValues: blockedOutputValues(dbPath, profile.Endpoint)})
 	if err != nil {
 		_ = searchClient.Close()
 		_ = db.Close()
@@ -224,8 +224,8 @@ func run() error {
 	return nil
 }
 
-func blockedOutputValues(dbPath string) []string {
-	values := []string{dbPath, "http://127.0.0.1:8080", "http://127.0.0.1:8081/mcp"}
+func blockedOutputValues(dbPath, llmEndpoint string) []string {
+	values := []string{dbPath, llmEndpoint, "http://127.0.0.1:8081/mcp"}
 	for _, key := range []string{"LLM_BASE_URL", "SEARCH_MCP_URL"} {
 		if value := strings.TrimSpace(os.Getenv(key)); value != "" {
 			values = append(values, value)
