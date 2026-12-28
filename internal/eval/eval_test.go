@@ -450,6 +450,10 @@ func TestYAMLValidationAndShippedCases(t *testing.T) {
 	if p.ToolMode != "fixture" {
 		t.Fatal(p)
 	}
+	const wantMCPURL = "http://127.0.0.1:8081/mcp"
+	if p.MCPURL != wantMCPURL || DefaultProfile().MCPURL != wantMCPURL {
+		t.Fatalf("Search MCP URL: example=%q default=%q", p.MCPURL, DefaultProfile().MCPURL)
+	}
 	expected, err := llm.LoadModelProfile("../../config/model_profiles.yaml", "qwen")
 	if err != nil {
 		t.Fatal(err)
