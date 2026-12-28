@@ -1137,6 +1137,7 @@ LOG_LEVEL=info
 - `LLM_MODEL`は必須。モデルと接続先の定義、Capability、通常の推論設定はOR-19に従う。
 - `LLM_REASONING_EFFORT`と`LLM_THINKING_BUDGET_TOKENS`は任意の上書き設定とする。
 - `LLM_BASE_URL`は接続先の選択に使用しない。選択したプロファイルの`endpoint`が接続先となり、異なる値が設定されていれば警告を記録する。
+- Discordへの出力を検査する際は、選択したプロファイルの`endpoint`も検査対象に含める。
 - `APP_TIMEZONE`はOR-21の日時情報に使用する。未設定時は`Asia/Tokyo`とする。
 - DB Pathは`~`をApplication側で曖昧に解釈させず、Launcherから絶対Pathを渡す。
 - Secretは別管理。
