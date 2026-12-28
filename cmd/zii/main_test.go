@@ -10,9 +10,10 @@ func TestBlockedOutputValuesIncludesSecretsAndRuntimeLocations(t *testing.T) {
 	t.Setenv("THIRD_PARTY_API_KEY", "test-third-party-api-key")
 	t.Setenv("LLM_BASE_URL", "https://llm.private.example/v1")
 	t.Setenv("SEARCH_MCP_URL", "http://search-mcp.internal/mcp")
-	values := blockedOutputValues("/srv/zii/data/bot.db")
+	values := blockedOutputValues("/srv/zii/data/bot.db", "http://qwen.internal:8080")
 	for _, want := range []string{
 		"/srv/zii/data/bot.db",
+		"http://qwen.internal:8080",
 		"https://llm.private.example/v1",
 		"http://search-mcp.internal/mcp",
 		"test-discord-token",
